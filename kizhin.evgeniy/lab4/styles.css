@@ -3,5 +3,31 @@
 }
 
 body {
-  margin: 0;
+  margin: 20px;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+input,
+button {
+  margin: 4px;
+  padding: 6px;
+}
+
+.car-card {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+}
+
+.car-card h2 {
+  margin-top: 0;
+}
+
+#status {
+  min-height: 1em;
 }
