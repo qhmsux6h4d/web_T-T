@@ -58,6 +58,10 @@ function getModelsByMake(cars, make) {
   return cars.filter((car) => car.make === make).map((car) => car.model);
 }
 
+function findCarsByOwner(cars, owner) {
+  return cars.filter((car) => car.owners.includes(owner));
+}
+
 export {
   Car,
   groupCarsByMake,

@@ -27,6 +27,8 @@ function renderCars() {
 
   cars.forEach((car, index) => {
     const card = document.createElement('article');
+    card.classNmae = 'car-card';
+    card.dataset.tesid = 'entity-card';
 
     const title = document.createElement('h2');
     title.textContent = `${car.make} ${car.model}`;
