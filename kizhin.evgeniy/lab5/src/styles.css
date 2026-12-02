@@ -4,4 +4,66 @@
 
 body {
   margin: 0;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: #111;
+}
+
+.app {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  font: inherit;
+}
+
+button {
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+}
+
+.error {
+  color: #c00;
+}
+
+.weather {
+  margin-top: 24px;
+}
+
+.weather h2 {
+  margin-bottom: 8px;
+}
+
+.description {
+  margin: 0;
+}
+
+.temperature {
+  margin: 16px 0;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.details p {
+  margin: 0;
 }
