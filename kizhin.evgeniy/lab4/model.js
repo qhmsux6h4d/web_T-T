@@ -50,7 +50,7 @@ function groupCarsByOwnerCount(cars) {
   return groups;
 }
 
-function getModelsByMake(cars, make) {
+function findModelsByMake(cars, make) {
   return cars.filter((car) => car.make === make).map((car) => car.model);
 }
 
@@ -64,5 +64,5 @@ export {
   getUniqueOwners,
   groupCarsByOwnerCount,
   findCarsByOwner,
-  getModelsByMake,
+  findModelsByMake,
 };
