@@ -18,11 +18,9 @@ function App() {
     try {
       const result = await getCurrentWeather(city);
       setWeather(result);
-    } catch (error) {
+    } catch (err) {
       setError(
-        error instanceof Error
-          ? error.message
-          : 'Не удалось загрузить погоду.',
+        err instanceof Error ? err.message : 'Не удалось загрузить погоду.',
       );
     } finally {
       setLoading(false);
@@ -58,21 +56,23 @@ function App() {
           placeholder="Введите название города"
           aria-label="Город"
         />
-        <button
-          data-testid="weather-submit"
-          type="submit"
-          disabled={loading}
-        >
+        <button data-testid="weather-submit" type="submit" disabled={loading}>
           {loading ? 'Загрузка...' : 'Найти'}
         </button>
       </form>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
       {loading && <p>Загрузка погоды...</p>}
 
       {weather && (
         <section className="weather" data-testid="weather-current">
-          <h2>{weather.city}, {weather.country}</h2>
+          <h2>
+            {weather.city}, {weather.country}
+          </h2>
           <p className="description">{weather.description}</p>
           <p className="temperature">{weather.temperature} °C</p>
 
