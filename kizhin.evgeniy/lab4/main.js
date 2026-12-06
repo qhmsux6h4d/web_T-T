@@ -56,6 +56,7 @@ function renderCars() {
 
     const deleteButton = document.createElement('button');
     deleteButton.type = 'button';
+    deleteButton.dataset.testid = 'delete-entity';
     deleteButton.textContent = 'Удалить автомобиль';
 
     ownerForm.append(ownerInput, addButton, removeButton);
