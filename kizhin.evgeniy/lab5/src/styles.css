@@ -84,7 +84,7 @@ button:disabled {
   margin-left: 8px;
 }
 
-.forecast-header button.active {
+.forecast-header .active {
   color: #fff;
   background-color: #2563eb;
 }

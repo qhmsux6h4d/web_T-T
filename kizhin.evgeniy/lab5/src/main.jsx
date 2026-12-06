@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {getCurrentWeather, getFallbackWeather} from './weather.js';
 import './styles.css';
 
-const DEFAULT_CITY = 'Москва';
+const DEFAULT_CITY = 'Санкт-Петербург';
 const FORECAST_INTERVALS = [1, 3, 7];
 
 function formatDate(isoDate) {
@@ -36,9 +36,9 @@ function App() {
     try {
       const result = await getCurrentWeather(city);
       setWeather(result);
-    } catch (error) {
+    } catch (err) {
       setError(
-        error instanceof Error ? error.message : 'Не удалось загрузить погоду.',
+        err instanceof Error ? err.message : 'Не удалось загрузить погоду.',
       );
     } finally {
       setLoading(false);

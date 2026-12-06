@@ -59,7 +59,7 @@ function hashCity(name) {
 }
 
 export function getFallbackWeather(city) {
-  const name = String(city ?? '').trim() || 'Москва';
+  const name = String(city ?? '').trim() || 'Санкт-Петербург';
   const seed = hashCity(name);
   const base = 8 + (seed % 18);
   const today = new Date();
