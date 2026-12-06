@@ -1,13 +1,31 @@
 import {StrictMode, useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {getCurrentWeather} from './weather.js';
+import {getCurrentWeather, getFallbackWeather} from './weather.js';
 import './styles.css';
 
 const DEFAULT_CITY = 'Москва';
+const FORECAST_INTERVALS = [1, 3, 7];
+
+function formatDate(isoDate) {
+  const parsed = new Date(`${isoDate}T00:00:00`);
+
+  if (Number.isNaN(parsed.getTime())) {
+    return isoDate;
+  }
+
+  return parsed.toLocaleDateString('ru-RU', {
+    day: 'numeric',
+    month: 'short',
+    weekday: 'short',
+  });
+}
 
 function App() {
   const [cityInput, setCityInput] = useState(DEFAULT_CITY);
-  const [weather, setWeather] = useState(null);
+  const [weather, setWeather] = useState(() =>
+    getFallbackWeather(DEFAULT_CITY),
+  );
+  const [daysCount, setDaysCount] = useState(7);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -18,9 +36,9 @@ function App() {
     try {
       const result = await getCurrentWeather(city);
       setWeather(result);
-    } catch (err) {
+    } catch (error) {
       setError(
-        err instanceof Error ? err.message : 'Не удалось загрузить погоду.',
+        error instanceof Error ? error.message : 'Не удалось загрузить погоду.',
       );
     } finally {
       setLoading(false);
@@ -42,6 +60,10 @@ function App() {
 
     loadWeather(city);
   }
+
+  const location = weather.country
+    ? `${weather.city}, ${weather.country}`
+    : weather.city;
 
   return (
     <div className="app">
@@ -66,23 +88,48 @@ function App() {
           {error}
         </p>
       )}
-      {loading && <p>Загрузка погоды...</p>}
 
-      {weather && (
-        <section className="weather" data-testid="weather-current">
-          <h2>
-            {weather.city}, {weather.country}
-          </h2>
-          <p className="description">{weather.description}</p>
-          <p className="temperature">{weather.temperature} °C</p>
+      <section className="weather" data-testid="weather-current">
+        <h2>{location}</h2>
+        <p className="description">{weather.description}</p>
+        <p className="temperature">{weather.temperature} °C</p>
 
-          <div className="details">
-            <p>Ощущается как: {weather.apparentTemperature} °C</p>
-            <p>Влажность: {weather.humidity}%</p>
-            <p>Скорость ветра: {weather.windSpeed} м/с</p>
+        <div className="details">
+          <p>Ощущается как: {weather.apparentTemperature} °C</p>
+          <p>Влажность: {weather.humidity}%</p>
+          <p>Скорость ветра: {weather.windSpeed} м/с</p>
+        </div>
+      </section>
+
+      <section className="forecast">
+        <div className="forecast-header">
+          <h2>Прогноз на {daysCount} дн.</h2>
+          <div role="group" aria-label="Интервал прогноза">
+            {FORECAST_INTERVALS.map((interval) => (
+              <button
+                key={interval}
+                type="button"
+                className={interval === daysCount ? 'active' : ''}
+                onClick={() => setDaysCount(interval)}
+              >
+                {interval} дн.
+              </button>
+            ))}
           </div>
-        </section>
-      )}
+        </div>
+
+        <ul className="forecast-list" data-testid="weather-forecast">
+          {weather.forecast.slice(0, daysCount).map((day) => (
+            <li key={day.date}>
+              <strong>{formatDate(day.date)}</strong>
+              <span>{day.description}</span>
+              <span>
+                {day.tempMin}° … {day.tempMax}°C
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

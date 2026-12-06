@@ -67,3 +67,40 @@ button:disabled {
 .details p {
   margin: 0;
 }
+
+.forecast {
+  margin-top: 24px;
+}
+
+.forecast-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forecast-header button {
+  margin-left: 8px;
+}
+
+.forecast-header button.active {
+  color: #fff;
+  background-color: #2563eb;
+}
+
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.forecast-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid #ddd;
+}
